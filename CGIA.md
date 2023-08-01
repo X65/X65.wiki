@@ -29,8 +29,14 @@ ANTIC's double/full-width characters are replaced by full/half-width characters,
 
 TED's character attributes are enough to have ANSI-like experience. Exception: flashing-bit - full screen of flashing characters is not useful but annoying, so hardware support for flashing characters is not useful. This bit can have more use as the C64-like hi-res switch.
 
+## Tile planes
+
+40x25 text mode characters are 8x8px squares. In multi-color text mode they work just fine as tiles.
+
+With ANTIC's support for changing screen memory address in each display list instruction (LMS Modifier) and fine horizontal/vertical scrolling it should be enough to realize tiled playfield with ease.
+
 ## Sprites
 
 Yes.
 
-Kind: TBD
+Details: TBD
