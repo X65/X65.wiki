@@ -29,7 +29,15 @@ ANTIC's double/full-width characters are replaced by full/half-width characters,
 
 TED's character attributes are enough to have ANSI-like experience. Exception: flashing-bit - full screen of flashing characters is not useful but annoying, so hardware support for flashing characters is not useful. This bit can have more use as the C64-like hi-res switch.
 
-## Tile planes
+### Full saturation colors
+
+Due to how composite video signal is constructed in VIC-II/TED, there are no full saturation colors (only full brightness color). This affects text mode UI, as there are no full red/green colors used for error/success signalling. We have 8 black colors though. There is a control bit, that turns 6 of them into full saturation colors.
+
+| 0,0    | 0,1    | 0,2    | 0,3    | 0,4    | 0,5    | 0,6    | 0,7    |
+| ------ | ------ | ------ | ------ | ------ | ------ | ------ | ------ |
+| `#000` | `#f00` | `#ff0` | `#0f0` | `#0ff` | `#00f` | `#f0f` | `#000` |
+
+## Tiled playfields
 
 40x25 text mode characters are 8x8px squares. In multi-color text mode they work just fine as tiles.
 
